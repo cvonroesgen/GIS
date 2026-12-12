@@ -96,6 +96,13 @@
             gap: 8px;
             margin-top: 4px;
         }
+        .configuration-actions,
+        .drawn-points-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
         #saved-settings-key {
             min-width: 180px;
         }
@@ -160,11 +167,11 @@
             cursor: pointer;
             fill: #9933ff;
             stroke: white;
-            stroke-width: 2;
+            stroke-width: var(--hover-stroke-width);
         }
         .clicked-marker:hover {
             stroke: #333;
-            stroke-width: 3;
+            stroke-width: calc(var(--hover-stroke-width) * 1.5);
         }
         .marker-label {
             font-size: 10px;
@@ -233,7 +240,7 @@ function QuadratureToBearing(quad) {
 function parseTravelSteps(input) {
     const steps = [];
 
-    input.split(/\r?\n/).forEach((line, index) => {
+    stripBlockComments(input).split(/\r?\n/).forEach((line, index) => {
         if (!line.trim() || isCommentLine(line)) {
             return;
         }
@@ -318,6 +325,16 @@ function parseTravelSteps(input) {
 
 function isCommentLine(line) {
     return line.trimStart().startsWith('#');
+}
+
+function stripBlockComments(input) {
+    return input.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, (comment, offset) => {
+        if (!comment.endsWith('*/')) {
+            const lineNumber = input.slice(0, offset).split(/\r?\n/).length;
+            throw new Error(`Line ${lineNumber} has an unterminated block comment.`);
+        }
+        return comment.replace(/[^\r\n]/g, ' ');
+    });
 }
 
 function stripCommentLines(input) {
@@ -1055,7 +1072,7 @@ function plotMultiplePathsWithGeoJSON(
                 vertexCircle: 4,
                 vertexCircleStart: 5,
                 geojsonPoint: 6,
-                clickedMarker: 6,
+                clickedMarker: 4,
                 markerLabelFont: 10,
                 markerLabelOffsetX: 10,
                 markerLabelOffsetY: 4,
@@ -1580,6 +1597,7 @@ window.addEventListener('load', function() {
     const existingSettingsKeySelect = document.getElementById('existing-settings-key');
     const saveDialogStatus = document.getElementById('save-dialog-status');
     const drawnPoints = [];
+    let loadedSettingsKey = null;
 
     const setStatus = (message, isError = false) => {
         coordinateStatus.textContent = message;
@@ -1615,8 +1633,30 @@ window.addEventListener('load', function() {
             }
         }
         keys.sort((a, b) => a.localeCompare(b));
-        updateKeySelect(savedSettingsKeySelect, 'Select a saved key', keys, selectedLoadKey);
+        updateKeySelect(savedSettingsKeySelect, 'Select a configuration', keys, selectedLoadKey);
         updateKeySelect(existingSettingsKeySelect, 'Create a new key', keys, selectedExistingKey);
+    };
+
+    const getCurrentSettings = () => ({
+        coordinatePolygon: coordinateInput.value,
+        travelSteps: travelStepsInput.value,
+        boundsGeoJSON: boundsGeoJSONInput.value,
+        initialLongitude: initialLongitudeInput.value,
+        initialLatitude: initialLatitudeInput.value,
+        bearingAdjustment: bearingAdjustmentInput.value
+    });
+
+    const openSaveDialog = () => {
+        newSettingsKeyInput.value = '';
+        existingSettingsKeySelect.value = '';
+        saveDialogStatus.textContent = '';
+        saveDialogStatus.dataset.error = 'false';
+        try {
+            refreshSavedKeyLists(savedSettingsKeySelect.value, '');
+            saveDialog.showModal();
+        } catch (error) {
+            setStatus(`Unable to open saved settings: ${error.message}`, true);
+        }
     };
 
     const readSavedSettings = value => {
@@ -1859,6 +1899,16 @@ window.addEventListener('load', function() {
         }
     });
 
+    document.getElementById('erase-drawn-points').addEventListener('click', () => {
+        drawnPoints.length = 0;
+        document.getElementById('user-markers')?.replaceChildren();
+        const tooltip = document.getElementById('coord-tooltip');
+        if (tooltip) {
+            tooltip.style.display = 'none';
+        }
+        setStatus('Erased all drawn points.');
+    });
+
     document.getElementById('load-settings-button').addEventListener('click', () => {
         const key = savedSettingsKeySelect.value;
         if (!key) {
@@ -1881,24 +1931,31 @@ window.addEventListener('load', function() {
             initialLongitudeInput.value = settings.initialLongitude;
             initialLatitudeInput.value = settings.initialLatitude;
             bearingAdjustmentInput.value = settings.bearingAdjustment;
+            loadedSettingsKey = key;
             refreshPlot();
         } catch (error) {
             setStatus(`Unable to load settings: ${error.message}`, true);
         }
     });
 
-    document.getElementById('open-save-dialog-button').addEventListener('click', () => {
-        newSettingsKeyInput.value = '';
-        existingSettingsKeySelect.value = '';
-        saveDialogStatus.textContent = '';
-        saveDialogStatus.dataset.error = 'false';
+    document.getElementById('save-settings-button').addEventListener('click', () => {
+        if (!loadedSettingsKey) {
+            openSaveDialog();
+            return;
+        }
+
         try {
-            refreshSavedKeyLists(savedSettingsKeySelect.value, '');
-            saveDialog.showModal();
+            window.localStorage.setItem(
+                loadedSettingsKey,
+                JSON.stringify(getCurrentSettings())
+            );
+            refreshSavedKeyLists(loadedSettingsKey, existingSettingsKeySelect.value);
+            setStatus(`Saved plot settings to "${loadedSettingsKey}".`);
         } catch (error) {
-            setStatus(`Unable to open saved settings: ${error.message}`, true);
+            setStatus(`Unable to save settings: ${error.message}`, true);
         }
     });
+    document.getElementById('save-settings-as-button').addEventListener('click', openSaveDialog);
 
     newSettingsKeyInput.addEventListener('input', () => {
         if (newSettingsKeyInput.value) {
@@ -1922,16 +1979,9 @@ window.addEventListener('load', function() {
             return;
         }
 
-        const settings = {
-            coordinatePolygon: coordinateInput.value,
-            travelSteps: travelStepsInput.value,
-            boundsGeoJSON: boundsGeoJSONInput.value,
-            initialLongitude: initialLongitudeInput.value,
-            initialLatitude: initialLatitudeInput.value,
-            bearingAdjustment: bearingAdjustmentInput.value
-        };
         try {
-            window.localStorage.setItem(key, JSON.stringify(settings));
+            window.localStorage.setItem(key, JSON.stringify(getCurrentSettings()));
+            loadedSettingsKey = key;
             refreshSavedKeyLists(key, key);
             saveDialog.close();
             setStatus(`Saved plot settings as "${key}".`);
@@ -1966,6 +2016,7 @@ window.addEventListener('load', function() {
         <h2 id="coordinate-polygon-heading">Compare Google Maps. Surveyor Plan and GNSS RTK Points</h2>
         <p id="comment-line-format">
             In any of these textareas, lines whose first non-whitespace character is # are ignored as comments.
+            In Surveyor Plan, use /* and */ to comment out text across multiple lines.
         </p>
         <div class="coordinate-inputs">
             <div class="coordinate-input-group">
@@ -2088,18 +2139,26 @@ window.addEventListener('load', function() {
         </div>
         <div class="plot-actions">
             <button id="plot-coordinate-polygon" type="button">Refresh</button>
-            <select id="saved-settings-key" aria-label="Saved settings key">
-                <option value="">Select a saved key</option>
-            </select>
-            <button id="load-settings-button" type="button">Load</button>
-            <button id="open-save-dialog-button" type="button">Save</button>
-            <button id="download-drawn-points" type="button">Download drawn points</button>
+            <fieldset class="configuration-actions">
+                <legend>Configurations</legend>
+                <select id="saved-settings-key" aria-label="Configuration">
+                    <option value="">Select a configuration</option>
+                </select>
+                <button id="load-settings-button" type="button">Load</button>
+                <button id="save-settings-button" type="button">Save</button>
+                <button id="save-settings-as-button" type="button">Save As</button>
+            </fieldset>
+            <fieldset class="drawn-points-actions">
+                <legend>Drawn points</legend>
+                <button id="download-drawn-points" type="button">Download</button>
+                <button id="erase-drawn-points" type="button">Erase</button>
+            </fieldset>
         </div>
         <p id="coordinate-polygon-status" role="status" aria-live="polite"></p>
     </section>
     <dialog id="save-settings-dialog" aria-labelledby="save-settings-heading">
         <form id="save-settings-form">
-            <h2 id="save-settings-heading">Save Plot Settings</h2>
+            <h2 id="save-settings-heading">Save As</h2>
             <label for="new-settings-key">New key</label>
             <input id="new-settings-key" type="text" autocomplete="off">
             <label for="existing-settings-key">Or select an existing key</label>

@@ -1,0 +1,90 @@
+{
+    "type": "FeatureCollection",
+    "name": "Points Layer",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.324314509,
+                    42.525696788,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32368035005895,
+                    42.52566282545691,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32348678082582,
+                    42.525734910058326,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32273488156513,
+                    42.525504326613024,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32278504681673,
+                    42.52580633442813,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32282081961353,
+                    42.52581383944997,
+                    0
+                ]
+            }
+        }
+    ]
+}

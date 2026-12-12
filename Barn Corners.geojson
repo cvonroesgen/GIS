@@ -1,0 +1,106 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barn foundation footprint",
+        "length_ft": 44.0,
+        "width_ft": 10.5,
+        "note": "Computed from registered plan bearings and distances; WGS84; true north; approximate, not a survey"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.32317404,
+              42.52619009
+            ],
+            [
+              -71.32301081,
+              42.52619009
+            ],
+            [
+              -71.32301081,
+              42.5262189
+            ],
+            [
+              -71.32317404,
+              42.5262189
+            ],
+            [
+              -71.32317404,
+              42.52619009
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barn SW corner"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.32317404,
+          42.52619009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barn SE corner"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.32301081,
+          42.52619009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barn NE corner"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.32301081,
+          42.5262189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barn NW corner"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.32317404,
+          42.5262189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anchor: eastern lot corner at Page Brook Road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.324314509,
+          42.525696788
+        ]
+      }
+    }
+  ]
+}

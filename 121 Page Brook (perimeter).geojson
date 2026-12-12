@@ -1,0 +1,160 @@
+{
+    "type": "FeatureCollection",
+    "name": "Points Layer",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.324314509,
+                    42.525696788,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32368035005895,
+                    42.52566282545691,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32348678082582,
+                    42.525734910058326,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32273488156513,
+                    42.525504326613024,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32278504681673,
+                    42.52580633442813,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": "East end of zip line boundary"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.3231293961154,
+                    42.52587857730641,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": "Top of old driveway bound"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32291453959003,
+                    42.52609025959994,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.3223621430528,
+                    42.52620786818819,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32310419503773,
+                    42.52662083182172,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32352980706395,
+                    42.52658341384217,
+                    0
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "REMARKS": ""
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -71.32435175580565,
+                    42.52570622921776,
+                    0
+                ]
+            }
+        }
+    ]
+}
